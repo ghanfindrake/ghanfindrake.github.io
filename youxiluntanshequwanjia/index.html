@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏论坛社区_游戏玩家交流基地_游戏讨论与开黑组队</title>
+<meta name="description" content="游戏论坛社区是玩家交流、游戏讨论与开黑组队的创作基地，提供攻略解析、版本资讯、热游点评与友善互助的社区氛围。">
+<meta name="keywords" content="游戏论坛社区,游戏玩家交流,游戏讨论,开黑组队,游戏攻略">
+<meta name="author" content="辉曜游戏论坛社区">
+<meta name="theme-color" content="#1e2a4a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="游戏论坛社区_游戏玩家交流基地_游戏讨论与开黑组队">
+<meta property="og:description" content="游戏论坛社区是玩家交流、游戏讨论与开黑组队的创作基地，提供攻略解析、版本资讯与热游点评。">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1e2a4a;
+  --brand-2:#2c4a8a;
+  --accent:#4f8cff;
+  --accent-2:#ffb648;
+  --ink:#161c2b;
+  --ink-2:#3b4560;
+  --muted:#6b7590;
+  --line:#e3e7f2;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(30,42,74,.08);
+  --shadow-lg:0 14px 40px rgba(30,42,74,.14);
+  --maxw:1180px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.9rem + .2vw,1.02rem);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.01em;}
+h1{font-size:clamp(1.7rem,1.2rem + 2.2vw,2.7rem);}
+h2{font-size:clamp(1.35rem,1.05rem + 1.1vw,1.95rem);}
+h3{font-size:clamp(1.05rem,.95rem + .5vw,1.28rem);}
+p{margin:0 0 1em;}
+ul{margin:0 0 1em;padding-left:1.2em;}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent-2);color:var(--brand);padding:.6rem 1rem;z-index:200;border-radius:0 0 10px 0;}
+.skip-link:focus{left:0;}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(30,42,74,.94);
+  backdrop-filter:blur(10px);
+  color:#eef2ff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;min-height:66px;}
+.logo{
+  font-weight:800;font-size:1.12rem;color:#fff;letter-spacing:.02em;
+  display:flex;align-items:center;gap:.55rem;flex:0 0 auto;
+}
+.logo .dot{
+  width:26px;height:26px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:inline-block;box-shadow:0 0 0 3px rgba(79,140,255,.2);
+}
+.main-nav{margin-left:auto;display:flex;align-items:center;gap:.2rem;}
+.main-nav a{
+  color:#d7deff;padding:.5rem .8rem;border-radius:10px;font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:rgba(79,140,255,.18);color:#fff;}
+.main-nav a[aria-current="true"]{color:#fff;background:rgba(79,140,255,.26);}
+.nav-toggle{
+  display:none;margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;border-radius:10px;padding:.45rem .7rem;font-size:1.15rem;cursor:pointer;line-height:1;
+}
+.nav-search{display:flex;align-items:center;gap:.4rem;}
+.nav-search input{
+  width:clamp(120px,18vw,190px);padding:.45rem .7rem;border-radius:9px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1);color:#fff;font-size:.88rem;
+}
+.nav-search input::placeholder{color:#a9b4d8;}
+
+/* Hero */
+.hero{
+  position:relative;color:#f4f7ff;overflow:hidden;
+  background:linear-gradient(150deg,#16213d 0%,#1e2a4a 45%,#2b3d6d 100%);
+  padding:clamp(2.6rem,6vw,5.2rem) 0 clamp(2.4rem,5vw,4.2rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(79,140,255,.34),transparent 45%),
+    radial-gradient(circle at 12% 82%,rgba(255,182,72,.18),transparent 42%);
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,3rem);align-items:center;}
+.hero h1{margin-bottom:.5em;}
+.hero .lead{font-size:clamp(1rem,.95rem + .35vw,1.16rem);color:#cfd8f5;max-width:44ch;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.5rem;}
+.badge{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:.32rem .8rem;border-radius:999px;font-size:.83rem;color:#e6ebff;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:12px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  text-decoration:none;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#6aa2ff);color:#fff;box-shadow:0 8px 22px rgba(79,140,255,.38);}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf0ff;border-color:rgba(255,255,255,.28);}
+.btn-ghost:hover{background:rgba(255,255,255,.16);}
+.btn-amber{background:linear-gradient(135deg,var(--accent-2),#ffd07a);color:#3a2a05;box-shadow:0 8px 22px rgba(255,182,72,.3);}
+.hero-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--radius);padding:1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.9rem;text-align:center;}
+.hero-stats strong{display:block;font-size:1.18rem;color:#fff;}
+.hero-stats span{font-size:.78rem;color:#b9c5e8;}
+
+/* Section generic */
+section{padding:clamp(2.4rem,5vw,4.4rem) 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand-2);background:#e8eeff;padding:.24rem .7rem;border-radius:999px;margin-bottom:.7rem;
+  text-transform:uppercase;
+}
+.section-head p{color:var(--muted);margin-bottom:0;}
+.bg-alt{background:#eef2fb;}
+
+/* Cards grid */
+.grid{display:grid;gap:1.1rem;}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  display:flex;flex-direction:column;height:100%;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c9d6f7;}
+.card-icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e8eeff,#dbe6ff);color:var(--brand-2);font-weight:800;margin-bottom:.8rem;
+}
+.card h3{margin-bottom:.4rem;}
+.card p{color:var(--ink-2);margin-bottom:0;font-size:.94rem;}
+.card-meta{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.82rem;margin-top:auto;padding-top:.9rem;}
+
+/* Filter tabs */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem;}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.5rem 1.05rem;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.tab:hover{border-color:var(--accent);color:var(--brand-2);}
+.tab[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.2rem;align-items:center;}
+.search-row input{
+  flex:1 1 220px;padding:.7rem 1rem;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-row input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,140,255,.18);}
+.result-hint{font-size:.86rem;color:var(--muted);margin:0;}
+
+/* Post list */
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.25rem;box-shadow:var(--shadow);
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.post + .post{margin-top:1rem;}
+.post:hover{border-color:#c9d6f7;box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.post-top{display:flex;align-items:flex-start;gap:.85rem;}
+.avatar{
+  width:44px;height:44px;border-radius:12px;flex:0 0 44px;object-fit:cover;background:#e8eeff;
+}
+.post-head{flex:1 1 auto;min-width:0;}
+.post-title{margin:0 0 .25rem;font-size:1.06rem;}
+.post-title a{color:var(--ink);}
+.post-title a:hover{color:var(--brand-2);}
+.post-sub{color:var(--muted);font-size:.84rem;margin:0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;}
+.tag{
+  background:#eef2fb;color:var(--brand-2);font-size:.76rem;font-weight:600;
+  padding:.14rem .55rem;border-radius:6px;
+}
+.post-body{margin:.8rem 0 0;color:var(--ink-2);font-size:.94rem;}
+.post-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.95rem;}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#f3f6fd;border:1px solid var(--line);color:var(--ink-2);
+  padding:.38rem .8rem;border-radius:9px;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.act:hover{background:#e6eeff;color:var(--brand-2);border-color:#c2d2f7;}
+.act.liked{background:#ffeef0;border-color:#ffc2cb;color:#c92a45;}
+.act.saved{background:#fff6e5;border-color:#ffdca3;color:#a86b00;}
+.act.copied{background:#e9f8ee;border-color:#b5e3c5;color:#1c7a45;}
+
+/* Timeline / news */
+.news-item{
+  display:grid;grid-template-columns:88px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line);
+}
+.news-item:last-child{border-bottom:0;}
+.news-date{
+  font-weight:800;color:var(--brand-2);font-size:.92rem;line-height:1.4;
+  border-right:2px solid #dbe4fb;padding-right:.8rem;text-align:right;
+}
+.news-date small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;}
+.news-item h3{margin-bottom:.25rem;font-size:1.06rem;}
+.news-item p{margin:0;color:var(--ink-2);font-size:.93rem;}
+
+/* Feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover;}
+.feature-list{list-style:none;padding:0;margin:1rem 0 0;}
+.feature-list li{
+  position:relative;padding-left:1.9rem;margin-bottom:.7rem;color:var(--ink-2);font-size:.95rem;
+}
+.feature-list li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  width:1.35rem;height:1.35rem;border-radius:50%;
+  background:#e6eeff;color:var(--brand-2);font-size:.82rem;font-weight:800;
+  display:grid;place-items:center;
+}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;
+  overflow:hidden;transition:border-color .2s,box-shadow .2s;
+}
+.faq-item:hover{border-color:#c9d6f7;box-shadow:var(--shadow);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q .chev{transition:transform .25s;color:var(--brand-2);font-size:.9rem;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-item.open .faq-a{max-height:320px;}
+.faq-a p{padding:0 1.2rem 1.1rem;margin:0;color:var(--ink-2);font-size:.94rem;}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,#1e2a4a,#2c4a8a 62%,#3b63b8);
+  color:#f2f6ff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;}
+.cta-band p{color:#c8d4f7;margin-bottom:0;}
+
+/* Footer */
+.site-footer{background:#141c30;color:#aeb8d6;padding:3rem 0 1.6rem;margin-top:0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+.site-footer a{color:#aeb8d6;font-size:.9rem;}
+.site-footer a:hover{color:#fff;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.45rem;}
+.footer-brand p{font-size:.9rem;max-width:34ch;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#8290b3;
+}
+
+/* Toast + modal + top button */
+.toast{
+  position:fixed;left:50%;bottom:5.2rem;transform:translate(-50%,1.2rem);
+  background:#16213d;color:#fff;padding:.7rem 1.15rem;border-radius:12px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:300;max-width:86vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,22,38,.62);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:250;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;padding:1.6rem;max-width:460px;width:100%;
+  box-shadow:var(--shadow-lg);animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.5rem;}
+.modal p{color:var(--ink-2);font-size:.93rem;}
+.modal .btn{margin-top:.4rem;}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:14px;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:150;
+}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+.to-top:hover{background:var(--brand-2);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-card{max-width:560px;}
+  .cta-band{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-bar{flex-wrap:wrap;padding:.6rem 0;}
+  .nav-toggle{display:block;}
+  .main-nav{
+    order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:.15rem;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;margin-left:0;
+  }
+  .main-nav.open{max-height:340px;padding-bottom:.5rem;}
+  .main-nav a{padding:.65rem .8rem;}
+  .nav-search{order:2;flex-basis:100%;margin-top:.5rem;}
+  .nav-search input{width:100%;}
+  .split{grid-template-columns:1fr;}
+  .news-item{grid-template-columns:1fr;gap:.35rem;}
+  .news-date{text-align:left;border-right:0;border-left:2px solid #dbe4fb;padding:0 0 0 .7rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>游戏论坛社区</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#about" aria-current="true">社区概览</a>
+      <a href="#boards">版块导航</a>
+      <a href="#posts">玩家讨论</a>
+      <a href="#news">版本资讯</a>
+      <a href="#join">加入我们</a>
+      <a href="#faq">常见疑问</a>
+    </nav>
+    <div class="nav-search">
+      <label for="navSearch" class="skip-link">站内搜索</label>
+      <input id="navSearch" type="search" placeholder="搜索讨论、攻略、开黑组队" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>游戏论坛社区：玩家讨论、开黑组队与攻略互助的创作基地</h1>
+        <p class="lead">无论你偏爱竞技对战、开放世界还是独立小品，这里都有愿意认真聊游戏的同好。游戏论坛社区以清晰的版块结构、友善的讨论规则和走心的攻略解析，让每一次提问都能得到回应。</p>
+        <div class="hero-badges">
+          <span class="badge">攻略解析</span>
+          <span class="badge">开黑组队</span>
+          <span class="badge">版本速递</span>
+          <span class="badge">新作点评</span>
+          <span class="badge">创作激励</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#posts">逛逛玩家讨论</a>
+          <a class="btn btn-ghost" href="#join">提交开黑组队信息</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=70" alt="游戏论坛社区玩家围坐交流游戏心得与开黑组队的场景" loading="lazy" width="900" height="562">
+        <div class="hero-stats">
+          <div><strong>18.6万</strong><span>活跃玩家</span></div>
+          <div><strong>3,400+</strong><span>攻略长文</span></div>
+          <div><strong>62个</strong><span>细分版块</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="boards">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">版块导航</span>
+        <h2>六大版块，把复杂的游戏话题讲清楚</h2>
+        <p>游戏论坛社区按玩法类型与讨论深度切分版块，新玩家能快速找到入门路径，老玩家也能找到愿意深聊的同道。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">竞</div>
+          <h3>竞技对战版</h3>
+          <p>围绕排位节奏、阵容克制与操作细节展开，每周整理胜率观察与版本对位建议，帮助玩家少走弯路。</p>
+          <div class="card-meta"><span class="tag">高活跃</span><span>每日更新</span></div>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">世</div>
+          <h3>开放世界版</h3>
+          <p>地图探索、隐藏任务、素材路线与剧情解读集中呈现，设有截图分享帖与探索打卡帖，氛围轻松。</p>
+          <div class="card-meta"><span class="tag">图文并茂</span><span>探索打卡</span></div>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">组</div>
+          <h3>开黑组队版</h3>
+          <p>按游戏、时间段与语音习惯发布招募，附带分段、角色偏好与在线时间，让组队匹配更快更稳。</p>
+          <div class="card-meta"><span class="tag">实时招募</span><span>筛选方便</span></div>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">攻</div>
+          <h3>攻略答疑版</h3>
+          <p>新手提问有专门分区，资深玩家以步骤化方式回复，常见问题沉淀为条目，避免重复卡点。</p>
+          <div class="card-meta"><span class="tag">有问必答</span><span>步骤清晰</span></div>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">评</div>
+          <h3>新作点评版</h3>
+          <p>从玩法循环、美术表现到付费设计逐层拆解，强调有理有据的点评，鼓励不同立场的玩家互相理解。</p>
+          <div class="card-meta"><span class="tag">深度长文</span><span>观点碰撞</span></div>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">赛</div>
+          <h3>赛事活动版</h3>
+          <p>官方赛事资讯、社区自办友谊赛与观赛聚会信息汇总，报名入口与赛程表一目了然。</p>
+          <div class="card-meta"><span class="tag">赛程同步</span><span>观赛聚会</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-alt" id="posts">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">玩家讨论</span>
+        <h2>正在讨论的帖子，来自真实的玩家视角</h2>
+        <p>用标签筛选或关键词搜索，快速定位你关心的游戏话题。页面会随着你的输入即时反馈结果。</p>
+      </div>
+
+      <div class="search-row">
+        <label for="postSearch" class="skip-link">筛选讨论内容</label>
+        <input id="postSearch" type="search" placeholder="输入关键词，例如：开黑、阵容、秘境、付费" autocomplete="off">
+        <p class="result-hint" id="resultHint" role="status" aria-live="polite">共 6 条讨论</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按话题标签筛选">
+        <button class="tab" type="button" data-tag="all" aria-pressed="true">全部</button>
+        <button class="tab" type="button" data-tag="开黑组队" aria-pressed="false">开黑组队</button>
+        <button class="tab" type="button" data-tag="攻略解析" aria-pressed="false">攻略解析</button>
+        <button class="tab" type="button" data-tag="版本资讯" aria-pressed="false">版本资讯</button>
+        <button class="tab" type="button" data-tag="新作点评" aria-pressed="false">新作点评</button>
+      </div>
+
+      <div id="postList">
+        <article class="post" data-tags="开黑组队 版本资讯">
+          <div class="post-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=60" alt="分享开黑组队经验的老玩家头像" loading="lazy" width="88" height="88">
+            <div class="post-head">
+              <h3 class="post-title"><a href="#posts">周三十点半开黑组队：双人配合位的三个默契练习</a></h3>
+              <p class="post-sub"><span>作者：夜航船长</span><span>·</span><span>12月23日</span><span class="tag">开黑组队</span></p>
+            </div>
+          </div>
+          <p class="post-body">固定双人组的失误大多不是操作问题，而是节奏不同步。我们整理了五分钟就能完成的同步热身，以及三条在语音里最好别出现的口头禅，实测三周后连败明显减少。</p>
+          <div class="post-actions">
+            <button class="act like-btn" type="button" aria-pressed="false">👍 觉得有用 <span class="num">128</span></button>
+            <button class="act save-btn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act copy-btn" type="button" data-url="#posts">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tags="攻略解析">
+          <div class="post-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=60" alt="撰写攻略解析长文的玩家头像" loading="lazy" width="88" height="88">
+            <div class="post-head">
+              <h3 class="post-title"><a href="#posts">秘境速通思路：路线取舍比堆装备更重要</a></h3>
+              <p class="post-sub"><span>作者：雪原拾光</span><span>·</span><span>12月22日</span><span class="tag">攻略解析</span></p>
+            </div>
+          </div>
+          <p class="post-body">同一条秘境路线，换一种清理顺序就能省下将近两分钟。我把三种路线按收益与风险列成表格，并标注了容易翻车的岔路点，适合刚满级、装备尚未成型的玩家。</p>
+          <div class="post-actions">
+            <button class="act like-btn" type="button" aria-pressed="false">👍 觉得有用 <span class="num">96</span></button>
+            <button class="act save-btn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act copy-btn" type="button" data-url="#posts">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tags="版本资讯 攻略解析">
+          <div class="post-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=120&q=60" alt="跟踪版本资讯的社区编辑头像" loading="lazy" width="88" height="88">
+            <div class="post-head">
+              <h3 class="post-title"><a href="#posts">冬季版本改动速览：被低估的三项平衡调整</a></h3>
+              <p class="post-sub"><span>作者：编辑组·青柠</span><span>·</span><span>12月21日</span><span class="tag">版本资讯</span></p>
+            </div>
+          </div>
+          <p class="post-body">更新说明很长，但真正影响日常对局的不多。这次的调整里，技能冷却与位移距离的小幅修改，反而可能重新排一遍站位习惯，先用一句话说明再给出应对建议。</p>
+          <div class="post-actions">
+            <button class="act like-btn" type="button" aria-pressed="false">👍 觉得有用 <span class="num">154</span></button>
+            <button class="act save-btn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act copy-btn" type="button" data-url="#posts">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tags="新作点评">
+          <div class="post-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=120&q=60" alt="撰写新作点评的独立游戏爱好者头像" loading="lazy" width="88" height="88">
+            <div class="post-head">
+              <h3 class="post-title"><a href="#posts">《雾港书店》试玩点评：慢节奏叙事也有记忆点</a></h3>
+              <p class="post-sub"><span>作者：木箱电台</span><span>·</span><span>12月20日</span><span class="tag">新作点评</span></p>
+            </div>
+          </div>
+          <p class="post-body">三小时的试玩里，最打动人的是翻书式的交互设计，而不是剧情转折。画面克制但信息密度高，适合下班后想安静一会儿的玩家，操作门槛也相当友好。</p>
+          <div class="post-actions">
+            <button class="act like-btn" type="button" aria-pressed="false">👍 觉得有用 <span class="num">73</span></button>
+            <button class="act save-btn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act copy-btn" type="button" data-url="#posts">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tags="开黑组队">
+          <div class="post-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=120&q=60" alt="发布周末开黑招募的玩家头像" loading="lazy" width="88" height="88">
+            <div class="post-head">
+              <h3 class="post-title"><a href="#posts">周末十点开黑招募：夜猫子小队长期缺一名指挥</a></h3>
+              <p class="post-sub"><span>作者：灯塔观测员</span><span>·</span><span>12月19日</span><span class="tag">开黑组队</span></p>
+            </div>
+          </div>
+          <p class="post-body">小队固定周四与周六晚间活动，希望找一位愿意沟通、不甩锅的指挥位。接受新手，但请提前说明擅长角色与在线时段，队里会安排一次无压力的磨合局。</p>
+          <div class="post-actions">
+            <button class="act like-btn" type="button" aria-pressed="false">👍 觉得有用 <span class="num">58</span></button>
+            <button class="act save-btn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act copy-btn" type="button" data-url="#posts">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tags="版本资讯 新作点评">
+          <div class="post-top">
+            <img class="avatar" src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=120&q=60" alt="关注社区活动的管理员头像" loading="lazy" width="88" height="88">
+            <div class="post-head">
+              <h3 class="post-title"><a href="#posts">社区创作激励计划上线：优质攻略可获置顶推荐</a></h3>
+              <p class="post-sub"><span>作者：社区管理员</span><span>·</span><span>12月18日</span><span class="tag">版本资讯</span></p>
+            </div>
+          </div>
+          <p class="post-body">只要攻略思路清晰、截图与步骤对应，就能进入推荐池。管理组会在每周一整理入选名单，并在对应版块给出修改建议，让作品被更多玩家看见。</p>
+          <div class="post-actions">
+            <button class="act like-btn" type="button" aria-pressed="false">👍 觉得有用 <span class="num">112</span></button>
+            <button class="act save-btn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act copy-btn" type="button" data-url="#posts">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">版本资讯</span>
+        <h2>游戏论坛社区近期动态与话题观察</h2>
+        <p>社区编辑组每日整理热游更新、赛事安排与玩家讨论趋势，为不同需求的玩家提供简明参考。</p>
+      </div>
+      <div>
+        <div class="news-item">
+          <div class="news-date">12/24<small>2026</small></div>
+          <div>
+            <h3>冬季更新公告解读会</h3>
+            <p>社区将于本周五晚八点开展文字版解读，逐条拆解改动带来的玩法变化，并同步开放提问专帖。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">12/21<small>2026</small></div>
+          <div>
+            <h3>开黑组队工具升级</h3>
+            <p>招募帖新增时段与角色偏好筛选，玩家可按分区快速匹配，组队成功率较上月提升明显。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">12/17<small>2026</small></div>
+          <div>
+            <h3>年度玩家票选开启</h3>
+            <p>围绕年度玩法、最难秘境与最佳叙事展开票选，投票结果将在月末的社区线下聚会公布。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">12/12<small>2026</small></div>
+          <div>
+            <h3>社区公约修订说明</h3>
+            <p>进一步明确点评与争议内容的表达边界，倡导有理有据的讨论，举报反馈流程也已同步简化。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-alt">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">社区文化</span>
+        <h2>友善、专业、有温度的讨论氛围</h2>
+        <p>游戏论坛社区相信，好讨论来自清晰的规则与被尊重的表达。我们把审核标准写在明处，把新人引导做在前面，让每位玩家都能放心开口。</p>
+        <ul class="feature-list">
+          <li>提问与回复均有明确分区，减少信息干扰与重复发帖。</li>
+          <li>版主与资深玩家共同维护内容质量，争议话题按规则讨论。</li>
+          <li>攻略帖强调步骤与验证，鼓励补充截图与实测数据。</li>
+          <li>举报与申诉通道保持畅通，处理结果公开可查询。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=900&q=70" alt="游戏论坛社区玩家共同讨论攻略与版本的协作场景" loading="lazy" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>加入游戏论坛社区，把你的经验留给后来人</h2>
+          <p>发布一篇攻略、组织一次开黑组队，或者只是认真回复一个新手问题，都会让社区更有价值。我们为持续创作的朋友准备了推荐位与专属标识。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7rem;">
+          <button class="btn btn-amber" type="button" id="joinBtn">提交投稿入口</button>
+          <a class="btn btn-ghost" href="#faq">先看看常见疑问</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见疑问</span>
+        <h2>新玩家最常问的几个问题</h2>
+        <p>点击问题即可展开说明，如果仍有疑问，可在讨论区发起提问，版主会及时回复。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">游戏论坛社区适合什么样的玩家？<span class="chev" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>从刚接触游戏的新手到喜欢深究机制的老玩家都能找到位置。新手可以从攻略答疑版开始，老玩家可以参与机制讨论、赛事组织与点评写作。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">发帖有身份或等级门槛吗？<span class="chev" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>基础发帖没有门槛，新账号完成简单引导即可参与讨论。长文攻略与赛事招募会做内容检查，确保步骤清晰、信息真实。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">开黑组队如何避免不愉快？<span class="chev" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>建议在招募帖写明时间段、语音习惯与期望的分段区间，组队前用一局无压力局互相熟悉。遇到不友善的交流可通过帖子内的反馈入口反映。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">社区如何处理争议性点评？<span class="chev" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>点评应围绕玩法、体验与证据展开，避免人身与地域攻击。版主会先提示补充论据，必要时将讨论转为补充说明帖，保留不同意见的表达空间。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">社区活动如何报名参与？<span class="chev" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>赛事活动版会固定发布报名帖，按要求填写游戏名称、在线时段与联系方式即可。名额有限时按提交顺序确认，并在帖内公布名单。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>游戏论坛社区</h3>
+        <p>一个以玩家交流、游戏讨论与开黑组队为核心的创作型社区，坚持清晰的规则与友善的表达。</p>
+      </div>
+      <div>
+        <h3>版块</h3>
+        <ul>
+          <li><a href="#boards">竞技对战版</a></li>
+          <li><a href="#boards">开放世界版</a></li>
+          <li><a href="#boards">开黑组队版</a></li>
+          <li><a href="#boards">攻略答疑版</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区</h3>
+        <ul>
+          <li><a href="#posts">玩家讨论</a></li>
+          <li><a href="#news">版本资讯</a></li>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>约定</h3>
+        <ul>
+          <li><a href="#faq">社区公约</a></li>
+          <li><a href="#faq">反馈渠道</a></li>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#news">活动公告</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 游戏论坛社区 · 用心记录的玩家交流平台</span>
+      <span>内容示例，实际以社区公告为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>欢迎分享你的游戏攻略、开黑组队经验或新作点评。请将完整内容整理为文字稿，附上关键截图，并注明对应游戏名称与适用版本。</p>
+    <p>管理组会在三个工作日内完成初审，通过后发布到对应版块，并可能进入推荐位。</p>
+    <button class="btn btn-primary" type="button" id="modalClose">我知道了</button>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 导航高亮（滚动时） */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function highlightNav(){
+    var pos = window.scrollY + 140, current = 0;
+    sections.forEach(function(sec,i){
+      if(sec && sec.offsetTop <= pos) current = i;
+    });
+    navLinks.forEach(function(a,i){
+      if(i === current){ a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var searchInput = document.getElementById('postSearch');
+  var resultHint = document.getElementById('resultHint');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function(p){
+      var tags = p.getAttribute('data-tags') || '';
+      var text = p.textContent.toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) > -1;
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var visible = tagOk && kwOk;
+      p.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultHint.textContent = shown === 0
+      ? '没有匹配的讨论，试试“开黑”“阵容”或“版本”等关键词'
+      : '共 ' + shown + ' 条讨论';
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tab.setAttribute('aria-pressed','true');
+      activeTag = tab.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 导航搜索：输入后滚动到讨论区并过滤 */
+  var navSearch = document.getElementById('navSearch');
+  navSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      searchInput.value = navSearch.value;
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed', t.getAttribute('data-tag') === 'all' ? 'true' : 'false'); });
+      activeTag = 'all';
+      applyFilter();
+      document.getElementById('posts').scrollIntoView({behavior:'smooth'});
+      if(navSearch.value.trim()) showToast('已按“' + navSearch.value.trim() + '”筛选讨论');
+    }
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  document.getElementById('postList').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+
+    if(btn.classList.contains('like-btn')){
+      var numEl = btn.querySelector('.num');
+      var liked = btn.classList.toggle('liked');
+      var base = Number(btn.getAttribute('data-base') || numEl.textContent);
+      btn.setAttribute('data-base', base);
+      numEl.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', String(liked));
+      showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+    }
+
+    if(btn.classList.contains('save-btn')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '★ 收藏';
+      btn.setAttribute('aria-pressed', String(saved));
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var url = location.origin + location.pathname + (btn.getAttribute('data-url') || '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          btn.classList.add('copied');
+          btn.textContent = '已复制链接';
+          showToast('链接已复制，可以分享给队友了');
+          setTimeout(function(){
+            btn.classList.remove('copied');
+            btn.textContent = '复制链接';
+          }, 1800);
+        });
+      } else {
+        showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* 投稿弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var joinBtn = document.getElementById('joinBtn');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(){
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+    joinBtn.focus();
+  }
+  joinBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      if(window.scrollY > 520){ toTop.classList.add('show'); }
+      else { toTop.classList.remove('show'); }
+      highlightNav();
+      ticking = false;
+    });
+  }, {passive:true});
+
+  highlightNav();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "游戏论坛社区",
+  "url": "https://www.example-gameforum.cn/",
+  "description": "游戏论坛社区是玩家交流、游戏讨论与开黑组队的创作基地，提供攻略解析、版本资讯与热游点评。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "游戏论坛社区",
+    "url": "https://www.example-gameforum.cn/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example-gameforum.cn/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
